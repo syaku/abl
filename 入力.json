@@ -1,0 +1,13 @@
+{
+  "manuscript": "examples/reading-list/design.abl",
+  "requirements": "examples/reading-list/premise.abl",
+  "validation": "examples/reading-list/plan.abl",
+  "premise": "examples/reading-list/premise.md",
+  "verify": "examples/reading-list/verify.sh",
+  "repo": "examples/reading-list",
+  "scratchpad": "scratchpad",
+  "project": {
+    "title": "読書リストをテキストで共有する",
+    "brand": "ABL"
+  }
+}

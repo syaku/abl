@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+/index.html
+/検証結果.json
+/scratchpad/
+/入力.local.json

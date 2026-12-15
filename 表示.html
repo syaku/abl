@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ ｜ @@BRAND@@ 設計書</title>
+<style>
+:root{--ink:#1d3239;--muted:#536b72;--paper:#fffefa;--rule:#d9e3df;--green:#0f625a;--sand:#f7efdd;--amber:#8c4c12;--top:55px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.95 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}button:hover,a:hover{color:#087a6b;text-decoration:underline}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #db9435}
+[hidden]{display:none!important}a{color:var(--green);text-decoration:none}small,.sub{font-size:13px;color:var(--muted)}header{background:#143d40;color:white}
+.cover{max-width:1190px;margin:auto;padding:29px 32px 34px;display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand,.kicker{font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:#9cd0be}.cover b{font-size:12px;font-weight:500;letter-spacing:.05em;color:#dcefe8}
+h1{font-size:clamp(24px,3vw,36px);margin:8px 0 0;line-height:1.4;letter-spacing:.02em}
+nav{position:sticky;top:0;background:#fffefa;z-index:4;border-bottom:1px solid var(--rule);height:var(--top)}
+.bar{max-width:1190px;margin:auto;padding:0 32px;display:flex;align-items:stretch;gap:30px;height:100%;white-space:nowrap;overflow:auto}
+.bar button{font-size:14px;border-bottom:3px solid transparent;color:var(--muted);padding:3px 2px 0}.bar button.on{color:var(--green);font-weight:bold;border-bottom-color:var(--green)}
+.bar b{background:var(--sand);color:var(--amber);padding:2px 7px;border-radius:12px;margin-left:5px;font:600 12px monospace}
+#reader{display:grid;grid-template-columns:238px minmax(0,804px);gap:clamp(30px,5vw,74px);max-width:1190px;padding:0 32px 110px;margin:auto}
+aside{position:sticky;top:calc(var(--top) + 20px);align-self:start;max-height:calc(100vh - var(--top) - 35px);overflow:auto;padding:14px 0}
+aside a{display:grid;grid-template-columns:34px 1fr;color:#42585d;font-size:13px;padding:10px 9px;line-height:1.62;border-left:2px solid transparent}
+aside a.on{border-color:#197668;background:#edf4ef;color:#104944;font-weight:bold}
+aside a span{color:#66827b;font:12px/1.8 monospace}aside .sub{padding:0 0 12px 10px;display:block}
+#guide{border-top:1px solid var(--rule);margin:18px 6px 0;padding:14px 0;font-size:12px;line-height:1.7;color:var(--muted)}
+#jump{display:none}article,section{min-width:0}section{scroll-margin-top:var(--top);padding:40px 0 25px;border-bottom:1px solid var(--rule)}
+.kicker{color:var(--green);font-size:13px}h2,h3,h4{line-height:1.55;text-wrap:pretty}h2{font-size:clamp(23px,2.3vw,29px);margin:8px 0 24px;letter-spacing:.025em}h3{font-size:20px;margin:42px 0 14px;padding-top:17px;border-top:1px solid var(--rule)}h4{font-size:16px;margin:20px 0 7px}
+p{margin:0 0 16px}section h2+p{font-size:1.09em;line-height:1.98;color:#26494d}strong{color:#104e48}ol,ul{padding-left:1.6em}li{margin:6px 0}li p{margin:0}li::marker{color:var(--green);font-weight:bold}
+code,pre{font: .9em/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#edf1ed;color:#22504b;border-radius:3px;padding:1px 4px}pre{background:#132f36;color:#ecf4f1;border-radius:7px;padding:18px;overflow:auto;tab-size:2;margin:18px 0 23px}pre code{color:inherit;font:inherit;padding:0;background:none}
+blockquote{border-left:3px solid #a2bfb4;background:#f0f5f0;padding:16px 20px;margin:18px 0}blockquote p{margin:0}
+.table,figure{margin:21px 0 28px;overflow:auto;border:1px solid var(--rule);border-radius:7px;background:white}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.78}th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}th{background:#e9f1ec;color:#2b5552;font-weight:600}tr:last-child td{border:0}td:first-child{font-weight:550;width:24%}td code{white-space:normal}figcaption{font-size:13px;font-weight:600;color:#3f655d;display:flex;justify-content:space-between;padding:12px 18px}#chart{padding:0 10px 14px;overflow:auto}#chart svg,#large svg{display:block;margin:auto;width:100%;height:auto}#large{overflow:auto}#large svg{min-width:1050px}
+[data-state="要判断"]{color:#854911;background:#faebcf}[data-state="未解決"]{color:#9b4035;background:#fce6e1}[data-state="確認待ち"]{color:#265884;background:#e4eefb}[data-state="織込み済み"],[data-state="解消済み"]{background:#e0f0e8;color:#246453}
+p,li{scroll-margin-top:calc(var(--top) + 30px)}.focus{background:#fcf0d5;box-shadow:-5px 0 #e4b563}
+.page{max-width:970px;margin:auto;padding:36px 30px 100px}.page h2{margin-top:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}.filters button{padding:6px 11px;border:1px solid #ccdad4;border-radius:6px;font-size:14px}.filters button.on{background:var(--green);color:white;border-color:var(--green)}
+.reviewRow{border-bottom:1px solid var(--rule);padding:18px 0}.reviewRow p{margin:4px 0}.reviewRow b{font-size:13px;color:#91392e}.textLink{font-size:13px;color:var(--green);text-align:left;font-weight:550;text-decoration:underline;text-underline-offset:3px;margin:2px 10px 2px 0}.reviewRow .sub{margin-bottom:4px}.badge{display:inline-block;padding:3px 8px;font-size:12px;font-weight:600;border-radius:5px;white-space:nowrap}
+details{border-bottom:1px solid var(--rule);padding:10px 0}summary{cursor:pointer;line-height:1.65}summary b{color:var(--green);margin-right:10px;font:600 14px monospace}summary small{margin-left:10px}details details{padding:6px 10px;border-left:2px solid #e1eae5;border-bottom:none}details pre{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}#raw pre{white-space:pre-wrap;overflow-wrap:anywhere}details[open]>summary{margin-bottom:10px}
+dialog{padding:0;position:fixed;inset:0 0 0 auto;width:min(565px,95vw);max-width:none;height:100dvh;max-height:none;border:0;margin:0;background:var(--paper);color:var(--ink);font-size:14px;overscroll-behavior:contain}
+dialog::backdrop{background:#132d3660}dialog.wide{width:100vw}.dialoghead{position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--rule);z-index:2}
+.dialoghead button{padding:3px 7px;color:var(--green)}#panel{padding:24px}#panel h3{font-size:16px;margin-top:20px}#panel .lead{font-size:17px;line-height:1.8}#panel pre{white-space:pre-wrap;overflow-wrap:anywhere}#panel summary{font:13px/1.65 ui-monospace,monospace}
+.relation{display:flex;align-items:baseline;margin-bottom:8px;gap:9px}.relation span{flex:0 0 65px;color:var(--muted);font-size:12px}.relation button{font-size:14px;line-height:1.75;text-align:left;color:var(--green)}
+@media(max-width:890px){:root{--top:88px}#reader{display:block;padding:0 5% 70px}aside{display:none}#jump{display:block;width:92%;margin:0 4%;height:39px;font-size:13px;color:#325653}nav{height:auto}.bar{height:49px;gap:17px;padding:0 4%}.cover{padding:18px 5%;gap:6px}.page{padding:24px 5%}section{padding-top:25px}body{font-size:15px}h3{font-size:18px}.table table{min-width:510px}#chart svg{min-width:0}}
+@media(max-width:530px){.bar{gap:12px}.bar button{font-size:12px}.cover b{font-size:11px}.bar b{padding:1px 4px}#panel{padding:16px}#chart svg{min-width:0}td,th{padding:8px 10px}.table table{min-width:0;font-size:12px}h2{font-size:21px}}
+@media print{nav,aside,dialog,#guide,#zoom,.note,.page{display:none!important}#reader{display:block!important;padding:0}header{background:white;color:black}section{break-before:page}#s0{break-before:auto}tr,pre,figure{break-inside:avoid}pre{white-space:pre-wrap;color:#123;background:#eee}h3{break-after:avoid}}
+.behavior{margin:24px 0 36px;padding:18px 22px;background:#f2f6f3;border-left:3px solid #38736c;font-size:14px;line-height:1.75}
+.ghlabel{color:#42635d;font-weight:bold;font-size:12px;letter-spacing:.07em;margin-bottom:10px}
+.behavior .case{font-weight:600;font-size:15px;margin:12px 0 7px}
+.behavior b{font:600 13px/1.8 ui-monospace,monospace;color:#17645c}
+.behavior .step{display:grid;grid-template-columns:56px 1fr;margin:4px 0}
+
+.behavior .table{clear:both;margin:6px 0 15px}.behavior th,.behavior td{padding:6px 10px;font-size:13px;width:auto}
+.behavior .step+.case,.behavior .table+.case{border-top:1px solid #cbded6;padding-top:10px}
+@media(max-width:530px){.behavior{padding:12px}.behavior .step{grid-template-columns:48px 1fr}.behavior b{font-size:12px}}
+#reader{max-width:1510px;grid-template-columns:176px minmax(0,1fr);gap:32px}
+#reader section>p,#reader section>ul{max-width:56em}
+#reader section{padding:25px 0 16px}#reader section h2{font-size:23px;margin:0 0 14px}
+#reader section h2+p{font-size:16px}
+#reader tr:hover td{background:#f7faf8}
+#reader td{font-size:14px;line-height:1.74;padding:12px;word-break:normal}
+#reader th{position:sticky;top:0}
+.mark,.ref{display:inline-block;vertical-align:middle;margin:3px 4px 3px 0;padding:3px 7px;border-radius:4px;line-height:1.55;font-size:12px;font-weight:550;max-width:100%;overflow-wrap:anywhere}
+.mark[data-state=""],.ref{color:#43615c;background:#eaf0ec}
+.mark.decide,.mark.req,.ref{color:#185952;background:#dcefe8}
+.mark.bound,.mark.reject{color:#535286;background:#eeeef9}
+.mark.fact{background:#edf2f6;color:#475c6a}
+.mark:hover,.ref:hover{box-shadow:inset 0 0 0 1px currentColor;text-decoration:none}
+.mark.decide{display:block;margin:6px 0 0}
+#reader td:first-child .manual{display:block}
+#large svg{min-width:1550px}
+#reader #chart svg{max-width:none!important}
+#reader figure{margin:0}#audit{max-width:1250px}
+.condition{padding:14px 0;scroll-margin-top:90px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:15px 0 6px}
+.pair>div{min-width:0}.pair .behavior{margin:8px 0;padding:14px}
+.pair h4:first-child{margin-top:0}.pair .case{margin-top:0}
+.method p{font-size:14px;margin:4px 0 9px}.cmd{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.cmd b{color:#627879;font:12px monospace;min-width:27px}.cmd code{font-size:12px;white-space:pre-wrap}
+#summary{font-size:14px;color:#435c5a}.aclink{display:inline-block;background:#e6f1eb;color:#15584c;border-radius:5px;padding:4px 9px;margin-right:6px}
+#methods td:first-child{width:16%}#methods{margin-top:20px}
+@media(max-width:1060px){#reader{display:block;padding:0 3% 80px}aside{display:none}#jump{display:block;width:94%;height:36px;margin:0 3%;font-size:13px}nav{height:auto}.bar{height:48px}:root{--top:84px}}
+@media(max-width:810px){.pair{grid-template-columns:1fr;gap:18px}#reader .table table{min-width:735px}#reader td:first-child{position:sticky;left:0;background:white;border-right:1px solid var(--rule);z-index:1}#reader td{padding:9px;font-size:13px}#reader #chart svg{min-width:760px}#reader .table{border-radius:4px}#reader section h2+p{font-size:15px}}
+@media(max-width:530px){.bar{gap:10px;padding:0 10px}.bar button{font-size:12px}.bar b{margin-left:3px}.cover{padding:13px 4%}#reader td:first-child .manual{font-size:11px}#reader section h2{font-size:20px}#reader #chart svg{min-width:0}}
+@media print{#reader .table table{min-width:0}#reader td{font-size:11px}}
+#review .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#review .filters button{padding:13px 14px;line-height:1.45}
+#review button strong{display:flex;align-items:center;justify-content:space-between;font-size:15px;color:inherit;gap:8px}
+#review button em{font-style:normal;font-size:13px}
+#review .filters small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+#review .filters .on small{color:#e0f6ee}
+.closed,#doneFilters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.closed{color:var(--muted);font-size:13px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.closed button{border-radius:5px;padding:3px 9px;background:#eaf0ec;color:#285b54}
+.closed button.on{background:var(--green);color:white}
+#review .reviewRow h4{margin:4px 0;color:var(--green);font-size:17px}
+@media(max-width:650px){#review .filters{grid-template-columns:1fr;gap:6px}#review .filters button{padding:9px 12px}#review .filters small{margin-top:2px}#review .filters strong{font-size:14px}.closed,#doneFilters{gap:5px}}
+</style></head>
+<body>
+<header><div class="cover"><div><div class="brand">@@BRAND@@　 /　 設計書</div><h1>@@TITLE@@</h1></div><b id="meta"></b></div></header>
+<nav><div class="bar"><button data-tab="request" class="on">タスク</button><button data-tab="reader">設計本文</button><button data-tab="review">承認前の確認<b id="total"></b></button><button data-tab="audit">受入と検証</button><button data-tab="raw">ABL原稿</button></div><select hidden id="jump" aria-label="章を選ぶ"></select></nav>
+<main>
+<div class="page" id="request">@@REQUEST@@</div>
+<div id="reader" hidden><aside><span class="sub">目次</span>@@TOC@@<div id="guide">表のバッジから根拠・関係・検証先を開けます。</div></aside><article>@@DOC@@</article></div>
+<div class="page" id="review" hidden><h2>承認前の確認</h2><div class="filters" role="group" aria-label="承認前に確かめること"></div><div class="closed"><span>対応済み</span><div id="doneFilters"></div></div><div id="list"></div></div>
+<div class="page" id="audit" hidden><h2>受入と検証</h2><div id="summary"></div>@@AUDIT@@
+<details id="methods"><summary>確かめ方の原文を表で読む</summary>@@METHODS@@</details>
+<h3>決定ごとの責務</h3><div id="duties"></div></div>
+<div class="page" id="raw" hidden>@@RAW@@</div>
+</main>
+<dialog id="drawer" aria-label="参照の詳細"><div class="dialoghead"><button id="back">← 前の参照</button><button id="close">閉じる ✕</button></div><div id="panel"></div></dialog>
+<script>
+const d=@@DATA@@;
+
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const nodes=d.nodes,entries=Object.entries(nodes),drawer=$('#drawer'),panel=$('#panel');
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const nav=all('[data-tab]'),chapters=all('article section');
+const stages=['要判断','確認待ち','未解決','織込み済み','解消済み'];
+const names={from:'根拠',needs:'前提',caused:'原因',conflicts:'衝突',meets:'満たす',guards:'守る',resolves:'解消する',accepts:'織り込む',answers:'回答する',tests:'検証対象'};
+const reverse={from:'判断の根拠',needs:'依存する判断',caused:'生じる代償',conflicts:'衝突',meets:'実現方法',guards:'守る方法',resolves:'解消策',accepts:'織込みの根拠',answers:'回答',tests:'確認方法'};
+const pending=d.issues.filter(i=>stages.slice(0,3).includes(i.code));
+const duties=Object.entries(d.duties);
+const byState=s=>entries.filter(([,n])=>['cost','assume','ask'].includes(n.kind)).filter(([,n])=>n.status===s);
+const badge=s=>s?'<span class="badge" data-state="'+s+'">'+choices[s][0]+'</span>':'';
+const refs=(n,role)=>n.links.filter(([r])=>r===role).map(([,t])=>t);
+const incoming=(k,role)=>entries.filter(([,n])=>refs(n,role).includes(k));
+const link=(k,label)=>'<button class="textLink" data-node="'+k+'">'+escapeText(label)+'</button>';
+const locate=k=>'<button class="textLink" data-locate="'+k+'">本文へ →</button>';
+const source=t=>{
+ const status=d.sourceStatus[t];
+ const skipped=status===d.skipMessage;
+ const info=status==='実在'?'ファイルの実在を照合済み。':status||'未照合';
+ return '<details><summary>'+escapeText(t)+(skipped?'　<small>実在照合スキップ</small>':'')+'</summary>'+
+   (d.code[t]?'<pre>'+escapeText(d.code[t])+'</pre>':'<small>'+escapeText(info)+'</small>')+'</details>'
+};
+const historyNodes=[];
+let active='request',previousScroll=0,selected='';
+$('#meta').textContent=entries.filter(([,n])=>n.kind==='decide').length+' 決定　 /　'+Object.keys(d.premise).length+' 受入条件';
+$('#total').textContent=pending.length;
+
+$('#jump').innerHTML=d.chapters.map((c,i)=>'<option value="'+i+'">'+escapeText(c)+'</option>').join('');
+$('#jump').onchange=e=>chapters[+e.target.value].scrollIntoView();
+function track(){
+ if(active!=='reader')return;
+ const y=$('nav').getBoundingClientRect().bottom+60;
+ let index=0;chapters.forEach((c,i)=>{if(c.getBoundingClientRect().top<=y)index=i});
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)index=chapters.length-1;
+ all('aside a').forEach((a,i)=>a.classList.toggle('on',i===index));$('#jump').value=index;
+}
+window.addEventListener('scroll',track,{passive:true});track();
+function tab(to){
+ if(active==='reader')previousScroll=scrollY;
+ active=to;
+ for(const b of nav){
+  const on=b.dataset.tab===to;
+  b.classList.toggle('on',on);$('#'+b.dataset.tab).hidden=!on;
+ }
+ $('#jump').hidden=active!=='reader';
+ window.scrollTo(0,active==='reader'?previousScroll:$('header').offsetHeight);track();
+}
+function go(k){
+ if(drawer.open)drawer.close();
+ const doc=nodes[k].doc;
+ tab(doc==='methods'?'audit':doc);
+ if(doc==='methods')$('#methods').open=true;
+ const mark=$('#ref-'+k),p=mark.closest('td,p,li')||mark;
+ all('.focus').forEach(x=>x.classList.remove('focus'));p.classList.add('focus');
+ mark.focus({preventScroll:true});p.scrollIntoView({block:'center'});
+}
+function relate(key,desc,extra=''){
+ return '<div class="relation"><span>'+desc+'</span><button data-node="'+key+'">'+escapeText(nodes[key].plain)+(extra?'<br><small>'+escapeText(extra)+'</small>':'')+'</button></div>'
+}
+function openNote(k,save=true){
+ if(!drawer.open){historyNodes.length=0;selected=''}
+ if(save&&selected&&k!==selected)historyNodes.push(selected);
+ selected=k;
+ drawer.classList.remove('wide');$('#back').hidden=!historyNodes.length;
+ const n=nodes[k],out=[],inc=[],checks=[],sources=refs(n,'src').map(source);
+ for(const [r,x] of n.links){
+   if(r==='src')continue;
+   const key=x.split('.')[0];
+   if(nodes[key])out.push(relate(key,names[r],x.includes('.')?x:''));
+   else sources.push(source(x))
+ }
+ for(const [a,m] of entries)for(const [r,x] of m.links){
+   if(x.split('.')[0]!==k)continue;
+   if(r==='tests')checks.push(relate(a,m.label,refs(m,'src').filter(t=>t.startsWith('verify/')).join(' · ')+'　'+x));
+   else if(r!=='caused')inc.push(relate(a,reverse[r]));
+ }
+ const group=(s,items)=>items.length?'<h3>'+s+'</h3>'+items.join(''):'';
+ panel.innerHTML='<div class="sub">'+escapeText(n.section+(n.subject?' ・ '+n.subject:''))+'</div><h4>'+n.label+'　'+escapeText(k)+'　'+badge(n.status)+'</h4><p class="lead">'+escapeText(n.plain)+'</p>'+locate(k)
+  +group('関連する判断',n.kind==='decide'?entries.filter(([id,obj])=>refs(obj,'caused').includes(k)).map(([id,obj])=>relate(id,obj.status)):[])
+  +group('根拠と関係',out.concat(inc))+group('検証先',checks)+group('出典・該当箇所',sources)
+  +n.ac.map(id=>'<button class="aclink" data-ac="'+id+'">'+id+' の検証 →</button>').join('')+
+ '<details><summary>'+n.file+'　L'+n.local+(n.cell?'　'+n.cell+'列目':'')+'</summary><pre>'+escapeText(n.raw)+'</pre></details>';
+ if(!drawer.open)drawer.showModal();drawer.scrollTop=0;$('#close').focus({preventScroll:true});
+}
+$('#back').onclick=()=>openNote(historyNodes.pop(),false);
+$('#close').onclick=()=>drawer.close();
+drawer.addEventListener('click',e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()});
+$('#zoom')?.addEventListener('click',()=>{
+ drawer.classList.add('wide');$('#back').hidden=true;
+ panel.innerHTML='<div class="sub">図 1　'+escapeText(d.figureTitle)+'</div><div id="large"></div>';
+ const svg=$('#chart svg').outerHTML;
+ $('#large').innerHTML=svg.replaceAll($('#chart svg').id,'zoomedFlow');
+ drawer.showModal();drawer.scrollTop=0;
+});
+const choices={
+ '要判断':['代償の判断','この不利益を引き受けてよいか？'],
+ '確認待ち':['前提の確認','この前提は正しいか？'],
+ '未解決':['未解決事項','何がまだ分かっていないか？'],
+ '織込み済み':['織込み済み','代償は残りますが、すでに前提に含まれています。'],
+ '解消済み':['解消済み','別の設計判断で解消した問題です。']
+};
+function review(state){
+ const option=s=>{const [title,subtitle]=choices[s],count=byState(s).length+'件';
+ return '<button aria-pressed="'+(s===state)+'" class="'+(state===s?'on':'')+'" data-filter="'+s+'">'+
+ (stages.indexOf(s)<3?'<strong>'+title+'<em>'+count+'</em></strong><small>'+subtitle+'</small>':title+'　'+count)+'</button>'};
+ $('.filters').innerHTML=stages.slice(0,3).map(option).join('');
+ $('#doneFilters').innerHTML=stages.slice(3).map(option).join('');
+ $('#list').innerHTML=(stages.indexOf(state)>2?'<p class="sub">'+choices[state][1]+'</p>':'')+byState(state).map(([k,n])=>{
+ const peer=state==='織込み済み'?incoming(k,'accepts'):state==='解消済み'?incoming(k,'resolves'):state==='要判断'?refs(n,'caused').map(id=>[id,nodes[id]]):state==='確認待ち'?incoming(k,'needs'):incoming(k,'tests');
+ const rel={'織込み済み':'織込みの根拠','解消済み':'解消策','要判断':'設計判断','確認待ち':'影響先','未解決':'確認方法'}[state];
+ return '<div class="reviewRow"><div class="sub">'+escapeText(n.section+(n.subject?' ・ '+n.subject:''))+'</div>'+refs(n,'conflicts').map(id=>state==='要判断'?'<b>境界と衝突　'+escapeText(nodes[id].plain)+'</b>':'').join('')+'<p>'+escapeText(n.plain)+'</p>'+link(k,'関係を見る')+locate(k)
+ +peer.map(([id,m])=>'<div>'+rel+'　'+link(id,m.plain)+(state==='織込み済み'?refs(m,'src').map(source).join(''):'')+'</div>').join('')+'</div>'
+ }).join('')
+}
+review('要判断');
+const ac=Object.entries(d.premise);
+const unbound=duties.filter(([,v])=>!v.length);
+const manualOnly=duties.filter(([,v])=>v.length&&v.every(id=>nodes[id].kind==='manual'));
+$('#summary').innerHTML='<p>全'+ac.length+'条件のうち未着手 '+d.untouched.length+'件。自動検査への接続は '+(ac.length-d.unverified.length)+'件。'+(d.unverified.length?'自動検査未接続　'+d.unverified.map(escapeText).join('、'):'')+'</p>'
+ +'<p>決定の責務 '+duties.length+'件のうち、未接続 '+unbound.length+'件、人手のみ '+manualOnly.length+'件。'+manualOnly.map(([x])=>'<code>'+escapeText(x)+'</code>').join(' ')+'</p>'
+ +'<p class="sub">設計と検証の接続を静的に確認した結果です。テストの合否や実機確認の完了は含みません。</p>'
+if(d.skipped)$('#summary').insertAdjacentHTML('beforeend','<p class="sub">'+escapeText(d.skipMessage)+'　'+d.skipped+'件の参照</p>');
+$('#duties').innerHTML=entries.filter(([,n])=>n.kind==='decide').map(([k,n])=>{
+ const lines=duties.filter(([x])=>x.startsWith(k+'.')).map(([x,v])=>'<div><code>'+x+'</code>　'+v.map(t=>link(t,nodes[t].label+' · '+t)).join('')+'</div>').join('');
+ return '<details><summary><b>'+escapeText(n.subject||k)+'</b>'+escapeText(n.plain)+'</summary>'+locate(k)+lines+'</details>'
+ }).join('');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab)tab(b.dataset.tab);
+ if(b.dataset.ac){
+   if(drawer.open)drawer.close();
+   tab('audit');
+   const ac=$('#ac-'+b.dataset.ac);
+   ac.open=true;
+   ac.scrollIntoView();
+ }
+ if(b.dataset.node)openNote(b.dataset.node);
+ if(b.dataset.locate)go(b.dataset.locate);
+ if(b.dataset.filter)review(b.dataset.filter);
+});
+
+// 埋め込みではビルド時に照合した同じMermaid原稿のSVGをそのまま使う。
+if (document.body.dataset.start==='review') tab('review');
+if (d.graph && window.self === window.top && navigator.onLine) {
+  const library = document.createElement('script');
+  library.src='https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js';
+  library.integrity='sha384-1ggI9FC3CkghppRD/XCR4aD+jp4DxwXlJIW0wxhyTLNKuiZEW3c4BwcjKXl0iVAJ';
+  library.crossOrigin='anonymous';
+  library.referrerPolicy='no-referrer';
+  library.onload=async()=>{
+    const stage=document.createElement('div');
+    stage.style.cssText='position:fixed;left:-10000px;top:0;width:1200px;visibility:hidden;pointer-events:none';
+    stage.setAttribute('aria-hidden','true');
+    document.body.append(stage);
+    try {
+      mermaid.initialize({...d.options,suppressErrorRendering:true});
+      const result=await mermaid.render('liveFlow',d.graph,stage);
+      const template=document.createElement('template');
+      template.innerHTML=result.svg;
+      const svg=template.content.querySelector('svg');
+      if (!svg || svg.querySelector('.error-icon,.error-text')) return;
+      const nodes=svg.querySelectorAll('g.node');
+      if (!nodes.length || nodes.length!==document.querySelectorAll('#chart g.node').length) return;
+      $('#chart').replaceChildren(svg);
+    } catch {
+      // 再描画が失敗しても、本文と拡大用に元のSVGを残す。
+    } finally {
+      stage.remove();
+    }
+  };
+  document.head.append(library);
+}
+</script></body></html>

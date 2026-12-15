@@ -1,0 +1,9 @@
+## 受入条件の確かめ方
+
+| 受入条件 | 確かめ方 |
+|---|---|
+| BHV-1 | 選択順を逆にし、出力の行と並びを比べる。 @{check ordering \| tests exportTitles.meets.titles \| tests inOrder.meets.titles \| src verify/BHV-1} |
+| BHV-2 | メモを含む本を選び、タイトルだけが出ることを調べる。 @{check privacy \| tests exportTitles.guards.privateNotes \| src verify/BHV-2} |
+| DLV-1 | 操作説明で出力順とメモの扱いを確認する。 @{manual instructions \| tests premise/DLV-1 \| src repo/usage.md} |
+
+同じタイトルの本を二冊選んだ結果を依頼者に見せ、見分ける必要があるかを聞く。 @{manual compare | tests distinguish}
